@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/absolute/path/to/personalized-agent/scripts/session_log.py' hook"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/absolute/path/to/personalized-agent/scripts/session_log.py' hook",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

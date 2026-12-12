@@ -1,6 +1,13 @@
 # Personalized Agent
 
-Personalized Agent helps an existing AI agent agree on a goal and which sources it may use before it reads personal or project files. Its first portable skill, [`session-initialize`](skills/session-initialize/SKILL.md), works with the Agent Skills format and uses ordinary chat for intake.
+Personalized Agent adds scoped personal workflows to existing agent clients.
+
+| Feature | Use it to |
+| --- | --- |
+| [`session-initialize`](skills/session-initialize/SKILL.md) | Agree on the goal and approved sources before reading personal or project files. |
+| [Session feedback](SETUP.md#record-session-feedback-in-codex) | Record local session metadata and mark the result usable or unusable. |
+| [`daily-brief`](skills/daily-brief/SKILL.md) | Plan your day or review the week using your tasks and optional calendar availability. |
+| [`project-handoff`](skills/project-handoff/SKILL.md) | Save a project checkpoint and resume from the next action in a later session. |
 
 ## What a session looks like
 
@@ -12,6 +19,6 @@ If file access is approved, the skill checks for an appropriate runtime read bou
 
 ## Get started
 
-Pick your client in the [setup guide](SETUP.md) and copy the same skill directory to its supported location. The guide covers nine local clients, manual invocation, first-turn onboarding, and how to verify a read boundary.
+Pick your client in the [setup guide](SETUP.md) and copy the skill folders you want to its supported location. The guide covers nine local clients, manual invocation, first-turn onboarding, and how to verify a read boundary.
 
-Use the [acceptance scenarios](tests/session-scenarios.md) to check behavior on a new client or after changing the skill. Keep personal sources and session history outside this repository.
+Use the [acceptance scenarios](tests/session-scenarios.md) to check behavior on a new client or after changing a skill. Keep personal sources and session history outside this repository.
