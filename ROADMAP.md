@@ -4,7 +4,7 @@
 
 **Research question** — When should a personal agent answer from the current request, retrieve an approved memory, or ask a question? Can it reduce repeated explanations without acting on stale information?
 
-Start with the [first lab](docs/first-lab.md). The [study guide](docs/study-guide.md) pairs each engineering decision with an explanation, a small experiment, and a question to practice answering.
+Start with [evaluation](docs/first-lab.md) or [the tool loop](docs/second-lab.md). The [study guide](docs/study-guide.md) pairs each engineering decision with an explanation, a small experiment, and a question to practice answering.
 
 ## Where the project stands
 
@@ -16,8 +16,9 @@ Start with the [first lab](docs/first-lab.md). The [study guide](docs/study-guid
 | [Codex session feedback](scripts/session_log.py) | Keep a private measure of usefulness. It currently records run metadata and optional ratings. It cannot reconstruct decisions or tell which tool failed. |
 | [Acceptance scenarios](tests/session-scenarios.md) | Turn selected examples into repeatable cases with expected outcomes and forbidden actions. |
 | [Lab 1](docs/first-lab.md) and [offline tests](.github/workflows/tests.yml) | Predict five decisions, write a scheduling function and grade synthetic observations. Run the learner's checker separately from the project tests. |
+| [Lab 2](docs/second-lab.md) and [bounded runtime](labs/lab2/loop.py) | Run a scripted, human or [Qwen](labs/lab2/qwen.py) decision through the same tool. Investigate unnecessary calls and unsupported answers. |
 
-Everything below is a proposal. Keep the skills usable in Codex, OpenCode, Pi, and other [supported clients](SETUP.md). Build a small experimental runtime alongside them so that the model, tools, and algorithm can be changed independently.
+The diagram below shows the target architecture. Lab 2 implements the first read-only loop with a synthetic calendar. Persistent memory, real integrations and the broader research study remain planned. Keep the skills usable in Codex, OpenCode, Pi, and other [supported clients](SETUP.md).
 
 ## How the modules fit together
 
@@ -71,7 +72,7 @@ Allow **6–8 hours a week** as a starting estimate. Each pair of weeks has a pr
 | Weeks | Agent milestone | Model experiment | Exit test or artifact |
 | --- | --- | --- | --- |
 | 1–2 | [Score a brief](docs/first-lab.md) and a handoff. Write a scheduling tool and record a manual baseline. | Calculate log loss for two predictions, then compare token counts for two descriptions of the same task. | Explain a wrong decision, a denied action and an unverified outcome. Run the checker and tests. |
-| 3–4 | Build a bounded loop with a scripted model, then one provider. | Sample from fixed logits at two temperatures. Measure valid action formats and correct decisions separately. | Show a valid call, an invalid call, a clarification and a budget stop. Draw the state transitions. |
+| 3–4 | [Inspect the bounded loop](docs/second-lab.md) and swap the script for a human or a real model. | Compare valid action formats, unnecessary calls and correct decisions separately. | Show a valid call, an invalid call, a clarification and a budget stop. Explain a run that stopped normally with a wrong answer. |
 | 5–6 | Add typed tools, permissions, timeouts and safe retries. | Build one causal attention head. Change a future token and test whether earlier outputs change. | Block every unauthorized execution in the test suite. A repeated request has one effect in a fake store. |
 | 7–8 | Save a task and resume with a correction. Test deletion, scope changes and revocation. | Overfit a tiny next-token model on one batch, then compare training and validation loss on different projects. | Demonstrate what can be updated by editing a record and what requires a model update. |
 | 9–10 | Retrieve notes and cite supporting records. Compare keyword and dense retrieval. | Compare embedding similarity on exact project IDs, paraphrases and near misses. | Explain a retrieval miss and a generation error separately using a fixed context budget. |

@@ -1,16 +1,25 @@
 # Personalized Agent
 
-Personalized Agent is a set of portable skills and a hands-on project for building a personal AI assistant. Start with a goal, choose the information the agent may use, and check its work. The skills run in existing clients. A separate experimental harness is on the [roadmap](ROADMAP.md).
+Personalized Agent combines portable skills with hands-on labs for building a personal AI assistant. The skills work in existing clients. The labs include a small Python harness for studying how a model chooses tools, how the host enforces permissions and how to measure the result.
 
-## Start Lab 1
+## Start a lab
 
-From this checkout, run the meeting brief exercise with Python 3.9 or newer.
+Use Python 3.9 or newer from the checkout root. The default labs use fictional data and the standard library. No API key, calendar or model download is required.
+
+| Lesson | Run | What you practice |
+| --- | --- | --- |
+| [1 · Evaluate a meeting brief](docs/first-lab.md) | `python3 -B -m labs.lab1` | Predict a schedule, write a deterministic tool and grade outcomes. |
+| [2 · How a model calls Python](docs/second-lab.md) | `python3 -B -m labs.lab2` | Follow a proposal through validation, execution and a second model turn. |
+
+Start directly with Lab 2 to explore the agent loop. Compare a rejected call with a corrected one, or make the decisions yourself.
 
 ```sh
-python3 -B -m labs.lab1
+python3 -B -m labs.lab2 denied
+python3 -B -m labs.lab2 repair --json
+python3 -B -m labs.lab2 --play
 ```
 
-Predict one scheduling decision at a time. The [lab guide](docs/first-lab.md) then takes you through writing a tool and evaluating an agent. Everything runs locally with fictional data. No API key, calendar, or package installation is needed.
+The [optional GPU exercise](docs/second-lab.md#a-small-reproducible-observation) shows what happened when a cached Qwen model replaced the scripted decisions. It includes an unnecessary tool call and a plausible answer without supporting evidence.
 
 ## Keep your work out of Git
 

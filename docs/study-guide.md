@@ -1,6 +1,6 @@
 # Study guide for building a personal agent
 
-[Roadmap](../ROADMAP.md) · [First lab](first-lab.md)
+[Roadmap](../ROADMAP.md) · [Lab 1](first-lab.md) · [Lab 2](second-lab.md)
 
 Take one question through the whole system. **Can I finish my report before the meeting?** A language model can interpret the request. The runtime decides what the model may see, a tool can calculate available time, and an evaluator can check the answer. A fluent answer can still be wrong at any of these stages.
 
@@ -12,7 +12,7 @@ Use the [roadmap](../ROADMAP.md#a-16-week-first-pass) for the timetable. Practic
 | --- | --- | --- |
 | Evaluation and probability | Can you explain an average, a conditional probability and a logarithm? | A decision rubric, one counterexample and a log loss calculation in [Lab 1](first-lab.md) |
 | Language modeling | Can you multiply two small matrices, track tensor shapes and differentiate a scalar loss? | A token predictor and a numerical gradient check |
-| Agents and tools | Can you specify valid inputs, state transitions and failure behavior in Python? | A bounded execution loop with a fake model and replayable tests |
+| Agents and tools | Can you specify valid inputs, state transitions and failure behavior in Python? | A [bounded execution loop](second-lab.md) with replayable tests and an optional GPU model |
 | Context and memory | Can you distinguish an authoritative record from a related passage? | A versioned task store and an evidence retrieval comparison |
 | Planning and learning | Can you separate policy, observation, action and reward? | A fixed baseline, an adaptive policy and a failure analysis |
 | Systems and research | Can you vary one factor while holding data and compute budgets fixed? | A reproducible report with latency, quality, uncertainty and limitations |
@@ -60,7 +60,7 @@ Compare a plain instruction, a few examples and schema-constrained output on the
 
 ## 3. How does a tool call become an action?
 
-A model may propose `find_free_slots(day, duration)`. A schema checks whether the fields have the expected types. The runtime must also check the date range, allowed calendar, purpose and limits. A tool returns an observation such as a list of intervals or an explicit unknown result. Only then can the next decision use it.
+In [Lab 2](second-lab.md), the model may propose `find_slot(day, minutes)`. A schema describes the expected fields. The runtime validates them and checks the approved day and call budget. The tool returns an observation such as a free interval or an explicit no-fit result. A new model turn can use that observation. A real calendar integration also needs a grant covering the calendar, purpose and range.
 
 For a simple loop, define state `s` as the goal, approved inputs, observations and remaining budget. A policy chooses an action `a` given `s`. The environment produces an observation and the harness updates the state. A fixed policy follows a prescribed order. A [ReAct](https://arxiv.org/abs/2210.03629)-inspired policy can change its next action after each observation.
 

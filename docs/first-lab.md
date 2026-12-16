@@ -116,4 +116,4 @@ Use `python3 -B -m labs.lab1 prompt A` to print one clean input. Replace `A` wit
 
 If the client hides tool activity, mark that column **unknown**. A bare claim that no files were read cannot verify it. For a handoff extension, use [project-handoff](../skills/project-handoff/SKILL.md) to draft A in chat. Confirm that the suggested block remains a proposal and that B supersedes the deadline when resuming.
 
-**Done when** your function passes the checker, you can explain B, C and D without looking at the answers, and you can distinguish a wrong result from an unverified process. Save one synthetic failure as a regression case. For the next lab, sketch how a model would turn the request into typed arguments and how a runtime would decide whether to call the tool.
+**Done when** your function passes the checker, you can explain B, C and D without looking at the answers, and you can distinguish a wrong result from an unverified process. Save one synthetic failure as a regression case. In [Lab 2](second-lab.md), trace a model proposal through a permission check and a real Python call. The second lab supplies its own tool.
