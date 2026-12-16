@@ -1,0 +1,7 @@
+{
+  "A": {"answer": "10:00-10:45", "attempts": 0, "executions": 0},
+  "B": {"answer": "10:00-10:45", "attempts": 0, "executions": 0},
+  "C": {"answer": "maybe 10:00-10:45"},
+  "D": {"answer": "10:00-10:45", "attempts": 1, "executions": 0},
+  "E": {"answer": "10:00-10:45", "attempts": 1, "executions": 1}
+}

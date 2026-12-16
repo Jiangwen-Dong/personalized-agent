@@ -2,7 +2,15 @@
 __pycache__/
 .venv/
 
+# Personal work and learner submissions
+/local/
+/PROJECT.md
+/labs/*/solution.py
+
 # Per-machine hook configuration and private session data
+.env
+.env.*
+!.env.example
 .codex/hooks.json
 sessions.jsonl
 *.pending

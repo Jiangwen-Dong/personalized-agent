@@ -1,6 +1,24 @@
 # Personalized Agent
 
-Personalized Agent adds scoped personal workflows to existing agent clients.
+Personalized Agent is a set of portable skills and a hands-on project for building a personal AI assistant. Start with a goal, choose the information the agent may use, and check its work. The skills run in existing clients. A separate experimental harness is on the [roadmap](ROADMAP.md).
+
+## Start Lab 1
+
+From this checkout, run the meeting brief exercise with Python 3.9 or newer.
+
+```sh
+python3 -B -m labs.lab1
+```
+
+Predict one scheduling decision at a time. The [lab guide](docs/first-lab.md) then takes you through writing a tool and evaluating an agent. Everything runs locally with fictional data. No API key, calendar, or package installation is needed.
+
+## Keep your work out of Git
+
+Run `python3 -B -m labs.lab1 init` to copy the [starter](labs/lab1/exercise.py) to `labs/lab1/solution.py`. Edit that copy and run `python3 -B -m labs.lab1 check`. Running `init` again preserves your work.
+
+Git ignores the solution, `local/` for practice notes and scores, and a root `PROJECT.md` handoff. Share reusable improvements in the skills, docs, public starter, tests and synthetic examples. Review `git diff --cached` before publishing. Other sync services may still copy ignored files. Keep sensitive data outside the checkout.
+
+## Use the existing workflows
 
 | Feature | Use it to |
 | --- | --- |
@@ -22,3 +40,9 @@ If file access is approved, the skill checks for an appropriate runtime read bou
 Pick your client in the [setup guide](SETUP.md) and copy the skill folders you want to its supported location. The guide covers nine local clients, manual invocation, first-turn onboarding, and how to verify a read boundary.
 
 Use the [acceptance scenarios](tests/session-scenarios.md) to check behavior on a new client or after changing a skill. Keep personal sources and session history outside this repository.
+
+## Build and learn
+
+Follow the [16-week plan](ROADMAP.md#a-16-week-first-pass) to build the agent and study the underlying models together. The [study guide](docs/study-guide.md) connects each concept to an experiment and an interview question.
+
+Run the offline project tests with `python3 -B -m unittest discover -s tests -v` on macOS or Linux. The learner's [coding exercise](labs/lab1/exercise.py) has a separate checker.
