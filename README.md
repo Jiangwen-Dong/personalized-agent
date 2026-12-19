@@ -1,6 +1,20 @@
 # Personalized Agent
 
-Personalized Agent combines portable skills with hands-on labs for building a personal AI assistant. The skills work in existing clients. The labs include a small Python harness for studying how a model chooses tools, how the host enforces permissions and how to measure the result.
+Personalized Agent is a local, single-user assistant and a hands-on course in building one. Its Python ReAct loop connects a language model to scoped tools, a checkable plan, project memory and a browser UI. The [portable skills](SETUP.md) also run independently in existing clients.
+
+## Open the agent
+
+```sh
+python3 -m personal_agent --temporary
+```
+
+Open the private link printed in your terminal. Try **Make a plan**, tick a step, then ask `Next step`. The default **Offline guide** uses deterministic examples and requires Python 3.9+ only. For live conversation use `--model qwen` with the [cached model setup](docs/agent.md#live-qwen). Omit `--temporary` to keep local history in a private SQLite database.
+
+Choose a project and purpose before sending. Add a text note or turn on project memory in **Context**. A proposed memory needs your approval before it becomes available in another chat. The assistant has no file browser, shell or calendar connection. Read [how data, tools and cancellation work](docs/agent.md).
+
+The [Qwen integration report](docs/agent-results.md) walks through a two-tool calculation, a missed memory and a wrong answer with a correct citation.
+
+![Personal Agent with a local Qwen model, project selector and memory controls](docs/images/chat.png)
 
 ## Start a lab
 

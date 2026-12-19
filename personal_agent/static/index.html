@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Personal Agent</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <button id="shade" aria-label="Close navigation" hidden></button>
+  <aside id="sidebar">
+    <header>
+      <img src="/mark.svg" width="29" height="29" alt="">
+      <strong>Personal Agent</strong>
+      <button class="icon" id="collapse" aria-label="Collapse sidebar" title="Collapse sidebar" data-icon="panel"></button>
+    </header>
+    <nav>
+      <button id="new" data-icon="compose">New chat<span class="key">⌘ K</span></button>
+      <button id="search" data-icon="search">Search chats</button>
+    </nav>
+    <div class="recent">Recent chats</div>
+    <div id="history" aria-label="Recent chats"></div>
+    <div class="bottom">
+      <button id="help" data-icon="book">Quick guide</button>
+      <button id="storage" data-icon="database"><span id="location">Local storage</span><span data-icon="chevron"></span></button>
+    </div>
+  </aside>
+  <main>
+    <header id="toolbar">
+      <button class="icon" id="expand" title="Open sidebar" aria-label="Open sidebar" data-icon="panel"></button>
+      <button class="icon" id="mobileNew" title="New chat" aria-label="New chat" data-icon="compose"></button>
+      <button id="modelButton"><span class="dot"></span><span id="model">Connecting</span><span data-icon="down"></span></button>
+      <button id="context" data-icon="settings">Context<span id="count" hidden></span></button>
+    </header>
+    <div id="scroll">
+      <section id="conversation" class="column" aria-label="Conversation"></section>
+    </div>
+    <section class="column" id="dock">
+      <div id="intro">
+        <svg id="wave" aria-hidden="true" viewBox="-74 -55 148 110">
+          <defs>
+            <linearGradient id="ink" x1="0%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0" stop-color="#8373fc"/><stop offset=".48" stop-color="#3855ed"/>
+              <stop offset="1" stop-color="#15a4d5"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#ink)" stroke-width="1.2"></g>
+        </svg>
+        <h1>What can I help with?</h1>
+      </div>
+      <div id="plan"></div>
+      <div id="notice" role="status" hidden></div>
+      <form id="composer">
+        <div id="files"></div>
+        <textarea id="prompt" placeholder="Ask anything…" rows="1" maxlength="4000" aria-label="Message" required></textarea>
+        <div class="controls">
+          <input id="file" type="file" accept="text/plain,text/markdown,.txt,.md" hidden>
+          <button type="button" class="icon" id="attach" data-icon="clip" aria-label="Attach a text file" title="Attach a .txt or .md file"></button>
+          <button type="button" id="project" data-icon="folder"><span>Personal</span></button>
+          <button type="button" id="purpose"><span>General</span><span data-icon="down"></span></button>
+          <button type="button" id="memory" data-icon="brain"><span>Memory off</span></button>
+          <button id="send" aria-label="Send message" class="icon" type="submit" disabled data-icon="up"></button>
+          <button type="button" id="stop" class="icon" aria-label="Stop generating" data-icon="stop" hidden></button>
+        </div>
+      </form>
+      <div id="starters">
+        <button id="starterPlan" data-icon="list">Make a plan</button>
+        <button id="starterTime" data-icon="clock">Find a time</button>
+        <button id="starterCalc" data-icon="calculator">Calculate</button>
+      </div>
+      <div class="caption" id="caption"></div>
+    </section>
+  </main>
+  <dialog id="drawer" aria-labelledby="drawerTitle">
+    <header><h2 id="drawerTitle"></h2><button class="icon" aria-label="Close context" data-icon="x" id="closeDrawer"></button></header>
+    <div id="settings"></div>
+  </dialog>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <header><h2 id="modalTitle"></h2><button class="icon" aria-label="Close" data-icon="x" id="closeModal"></button></header>
+    <div id="content"></div>
+    <div class="error" id="error" role="alert"></div>
+  </dialog>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
