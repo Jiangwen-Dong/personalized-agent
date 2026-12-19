@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 350" role="img">
+<title>Next token loss in nats</title>
+<rect width="750" height="350" rx="15" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#41485c">
+<text x="32" y="35" font-size="19" font-weight="bold">Next token loss in nats</text>
+<path d="M96 287.0h600" stroke="#e5e8ef"/>
+<text x="84" y="291.0" text-anchor="end">0</text>
+<path d="M96 237.0h600" stroke="#e5e8ef"/>
+<text x="84" y="241.0" text-anchor="end">0.926</text>
+<path d="M96 187.0h600" stroke="#e5e8ef"/>
+<text x="84" y="191.0" text-anchor="end">1.85</text>
+<path d="M96 137.0h600" stroke="#e5e8ef"/>
+<text x="84" y="141.0" text-anchor="end">2.78</text>
+<path d="M96 87.0h600" stroke="#e5e8ef"/>
+<text x="84" y="91.0" text-anchor="end">3.7</text>
+<text x="96.0" y="307" text-anchor="middle">0</text>
+<text x="171.0" y="307" text-anchor="middle">480</text>
+<text x="246.0" y="307" text-anchor="middle">960</text>
+<text x="321.0" y="307" text-anchor="middle">1440</text>
+<text x="396.0" y="307" text-anchor="middle">1920</text>
+<text x="471.0" y="307" text-anchor="middle">2400</text>
+<text x="546.0" y="307" text-anchor="middle">2880</text>
+<text x="621.0" y="307" text-anchor="middle">3360</text>
+<text x="696.0" y="307" text-anchor="middle">3840</text>
+<text x="396.0" y="336" text-anchor="middle">tokens</text>
+<circle cx="96" cy="59" r="5" fill="#4253da"/>
+<text x="107" y="64" >train</text>
+<polyline points="96.00,102.18 171.00,182.81 246.00,237.14 321.00,253.51 396.00,260.27 471.00,263.35 546.00,264.77 621.00,267.33 696.00,268.56" fill="none" stroke="#4253da" stroke-width="2.5"/>
+<circle cx="96.0" cy="102.17718390290628" r="3.5" fill="#4253da"/>
+<circle cx="171.0" cy="182.8083563283792" r="3.5" fill="#4253da"/>
+<circle cx="246.0" cy="237.14049767802962" r="3.5" fill="#4253da"/>
+<circle cx="321.0" cy="253.50705145403433" r="3.5" fill="#4253da"/>
+<circle cx="396.0" cy="260.26677407048817" r="3.5" fill="#4253da"/>
+<circle cx="471.0" cy="263.35366186114493" r="3.5" fill="#4253da"/>
+<circle cx="546.0" cy="264.7669553090366" r="3.5" fill="#4253da"/>
+<circle cx="621.0" cy="267.331081136545" r="3.5" fill="#4253da"/>
+<circle cx="696.0" cy="268.5569795418618" r="3.5" fill="#4253da"/>
+<circle cx="271" cy="59" r="5" fill="#098573"/>
+<text x="282" y="64" >validation</text>
+<polyline points="96.00,101.81 171.00,159.69 246.00,193.73 321.00,181.80 396.00,168.97 471.00,165.34 546.00,152.98 621.00,147.46 696.00,144.19" fill="none" stroke="#098573" stroke-width="2.5"/>
+<circle cx="96.0" cy="101.81481481481481" r="3.5" fill="#098573"/>
+<circle cx="171.0" cy="159.69072062952637" r="3.5" fill="#098573"/>
+<circle cx="246.0" cy="193.7301930460562" r="3.5" fill="#098573"/>
+<circle cx="321.0" cy="181.80117547995815" r="3.5" fill="#098573"/>
+<circle cx="396.0" cy="168.97460586556204" r="3.5" fill="#098573"/>
+<circle cx="471.0" cy="165.33903403093973" r="3.5" fill="#098573"/>
+<circle cx="546.0" cy="152.9833822180574" r="3.5" fill="#098573"/>
+<circle cx="621.0" cy="147.45603852712463" r="3.5" fill="#098573"/>
+<circle cx="696.0" cy="144.1941766909513" r="3.5" fill="#098573"/>
+</g></svg>

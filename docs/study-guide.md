@@ -1,6 +1,6 @@
 # Study guide for building a personal agent
 
-[Roadmap](../ROADMAP.md) · [Lab 1](first-lab.md) · [Lab 2](second-lab.md)
+[Roadmap](../ROADMAP.md) · [All 21 lessons](course.md) · [App](agent.md) · [Lab 1](first-lab.md) · [Lab 2](second-lab.md)
 
 Take one question through the whole system. **Can I finish my report before the meeting?** A language model can interpret the request. The runtime decides what the model may see, a tool can calculate available time, and an evaluator can check the answer. A fluent answer can still be wrong at any of these stages.
 
@@ -144,6 +144,8 @@ Compare paired differences on the same cases. For an uncertainty estimate, resam
 
 ## Model labs
 
+The five topics below map to [Labs 10–14](model-labs.md). Run `python3 -m labs 10 --quiz` to begin. The [live model measurements](model-results.md) supplement the small training examples.
+
 These labs develop model-level skills that a hosted model interface hides. Do the smaller exercises in the weekly plan first. Use small public or synthetic datasets and report the scale of each experiment. Reserve extensive training runs for the second pass.
 
 | Lab | Mechanism | Implement and measure |
@@ -164,6 +166,8 @@ For labs 1–2, follow selected exercises from [Stanford CS336](https://cs336.st
 4. **Credit assignment.** Give three alternative actions on the same task rewards of 1, 0 and 1. Subtract their group mean. Which alternatives receive a positive relative signal? Repeat with all rewards equal. Compare the role of a learned value estimate in [PPO](https://arxiv.org/abs/1707.06347) with group-based advantages in [GRPO](https://arxiv.org/abs/2402.03300). Mean subtraction illustrates the baseline only. A full update also needs a policy objective and care with zero reward variance.
 
 ## Second pass
+
+The course includes scaled exercises in [architecture, training and serving](model-labs.md#lab-15) and [collaboration, table extraction, deployment and reporting](systems-labs.md). The [course index](course.md) distinguishes measured results from simulations.
 
 Pick one specialization to implement deeply. For the others, do the calculation or design review and record the open questions. Each experiment should answer a product question.
 

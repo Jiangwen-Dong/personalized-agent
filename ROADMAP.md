@@ -4,7 +4,7 @@
 
 **Research question** — When should a personal agent answer from the current request, retrieve an approved memory, or ask a question? Can it reduce repeated explanations without acting on stale information?
 
-Start with [evaluation](docs/first-lab.md) or [the tool loop](docs/second-lab.md). The [study guide](docs/study-guide.md) pairs each engineering decision with an explanation, a small experiment, and a question to practice answering.
+Start with the [working assistant](docs/agent.md) or the [21-lesson course](docs/course.md). The [study guide](docs/study-guide.md) pairs each engineering decision with an explanation, a small experiment and a question to practice answering.
 
 ## Where the project stands
 
@@ -17,8 +17,12 @@ Start with [evaluation](docs/first-lab.md) or [the tool loop](docs/second-lab.md
 | [Acceptance scenarios](tests/session-scenarios.md) | Turn selected examples into repeatable cases with expected outcomes and forbidden actions. |
 | [Lab 1](docs/first-lab.md) and [offline tests](.github/workflows/tests.yml) | Predict five decisions, write a scheduling function and grade synthetic observations. Run the learner's checker separately from the project tests. |
 | [Lab 2](docs/second-lab.md) and [bounded runtime](labs/lab2/loop.py) | Run a scripted, human or [Qwen](labs/lab2/qwen.py) decision through the same tool. Investigate unnecessary calls and unsupported answers. |
+| [Personal agent](personal_agent/runtime.py) and [UI](docs/agent.md) | Start a chat, grant specific sources, inspect a live decision, approve a memory and check plan progress. |
+| [Labs 3–9](docs/agent-labs.md) and [measured audit](docs/agent-results.md) | Compare candidate selection, authority, retrieval, planning, clarification and feedback policies. |
+| [Labs 10–17](docs/model-labs.md) and [live Qwen experiments](docs/model-results.md) | Train a small decoder and compare prompting, adaptation, preference objectives and serving choices. |
+| [Labs 18–21](docs/systems-labs.md) | Check worker handoffs, table extraction, crash recovery and the final research brief. |
 
-The diagram below shows the target architecture. Lab 2 implements the first read-only loop with a synthetic calendar. Persistent memory, real integrations and the broader research study remain planned. Keep the skills usable in Codex, OpenCode, Pi, and other [supported clients](SETUP.md).
+The diagram maps responsibilities. The local app implements a bounded ReAct loop, explicit text attachments, project memory, planning and local ratings. External providers, live calendars and a broader user study remain future work. The skills run independently in Codex, OpenCode, Pi and other [supported clients](SETUP.md).
 
 ## How the modules fit together
 
@@ -26,7 +30,7 @@ The diagram below shows the target architecture. Lab 2 implements the first read
 flowchart TD
     U[User goal and source agreement] --> S[Portable skills]
     S --> H[Existing agent client]
-    S --> R[Experimental Python harness]
+    U --> R[Personal agent UI and Python harness]
     U --> G[Scope and permission checks]
     R --> P[Decision policy]
     P -->|Need a model| C[Build context from approved inputs]
@@ -37,7 +41,7 @@ flowchart TD
     G -->|Allowed| T[Typed tools]
     G -->|Denied| R
     T --> D[Task store and scoped retrieval]
-    T --> F[Approved files or free/busy]
+    T --> F[Attached text or supplied intervals]
     D -->|Evidence| R
     F -->|Observation| R
     R -.-> E[Evaluation and feedback]
@@ -47,9 +51,9 @@ flowchart TD
 
 **The harness owns execution.** It manages turns, calls a model, enforces limits, and returns tool results. **The policy chooses the next action.** Swapping a fixed workflow for a learned policy should leave the same permission checks and tools in place. Existing clients retain their own runtime controls.
 
-Use Python, a command line, a fake model, and in-memory test data first. Add one real model adapter and SQLite when persistence becomes useful. Start with functions and typed records. Extract modules as a second use case appears.
+Trace the implementation through the [module guide](docs/agent.md#follow-a-decision-in-the-code). The table below also includes longer-term design targets. Some responsibilities share a file today. Richer task stores, external destinations and automated claim verification remain extensions.
 
-| Proposed module | Responsibility | First test |
+| Responsibility area | Design target | First test |
 | --- | --- | --- |
 | `runtime` | Carry the goal, observations, remaining budget and stop reason across turns. | A model that repeats itself always stops. |
 | `models` | Convert one provider's responses to a proposed action, question or answer. Report usage when available. | Replay a scripted response offline. Reject malformed output. |
@@ -69,6 +73,8 @@ The scope check applies to every data path, including initial context, retrieval
 
 Allow **6–8 hours a week** as a starting estimate. Each pair of weeks has a product goal and a small model experiment. The [study guide](docs/study-guide.md) explains the agent techniques. The [model labs](docs/study-guide.md#model-labs) expand the experiments. Keep full training runs, distributed systems and additional integrations for the second pass.
 
+For self-study, use the existing implementation as a reference. Pair weeks 1–4 with Labs 1–3 and 10, weeks 5–8 with Labs 4–5 and 11, weeks 9–12 with Labs 6–7 and 12, and weeks 13–16 with Labs 8–9, 13–14 and 21. Use Labs 15–20 to explore specializations.
+
 | Weeks | Agent milestone | Model experiment | Exit test or artifact |
 | --- | --- | --- | --- |
 | 1–2 | [Score a brief](docs/first-lab.md) and a handoff. Write a scheduling tool and record a manual baseline. | Calculate log loss for two predictions, then compare token counts for two descriptions of the same task. | Explain a wrong decision, a denied action and an unverified outcome. Run the checker and tests. |
@@ -83,6 +89,8 @@ Allow **6–8 hours a week** as a starting estimate. Each pair of weeks has a pr
 **Weekly practice** — Spend about one hour studying one mechanism, three building the agent, one on the paired model experiment and one testing and explaining your result. Ask a coding agent for a failing test and a hint first. Write the core function yourself, then ask for a review and a counterexample. If a milestone runs long, keep the exit test and reduce the number of integrations.
 
 ## First research study
+
+[Lab 8](docs/agent-labs.md#lab-8) implements the controlled policy study below with scripted users. [Lab 21](docs/systems-labs.md#lab-21) runs the meeting transfer test. The [live model audit](docs/agent-results.md) measures a separate set of prompts. A longitudinal study with consenting users remains open.
 
 **Hypothesis** — Checking for missing or conflicting facts improves task completion over answering directly, with fewer user interruptions than always asking. The key comparison is whether selective retrieval helps over looking up memory on every eligible request.
 

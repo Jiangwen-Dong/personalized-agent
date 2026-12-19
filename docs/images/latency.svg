@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 350" role="img">
+<title>CPU median milliseconds</title>
+<rect width="750" height="350" rx="15" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#41485c">
+<text x="32" y="35" font-size="19" font-weight="bold">CPU median milliseconds</text>
+<path d="M96 287.0h600" stroke="#e5e8ef"/>
+<text x="84" y="291.0" text-anchor="end">0</text>
+<path d="M96 237.0h600" stroke="#e5e8ef"/>
+<text x="84" y="241.0" text-anchor="end">0.735</text>
+<path d="M96 187.0h600" stroke="#e5e8ef"/>
+<text x="84" y="191.0" text-anchor="end">1.47</text>
+<path d="M96 137.0h600" stroke="#e5e8ef"/>
+<text x="84" y="141.0" text-anchor="end">2.2</text>
+<path d="M96 87.0h600" stroke="#e5e8ef"/>
+<text x="84" y="91.0" text-anchor="end">2.94</text>
+<text x="96.0" y="307" text-anchor="middle">8</text>
+<text x="154.06451612903226" y="307" text-anchor="middle">32</text>
+<text x="386.3225806451613" y="307" text-anchor="middle">128</text>
+<text x="696.0" y="307" text-anchor="middle">256</text>
+<text x="396.0" y="336" text-anchor="middle">tokens</text>
+<circle cx="96" cy="59" r="5" fill="#4253da"/>
+<text x="107" y="64" >first_ms</text>
+<polyline points="96.00,240.86 154.06,236.65 386.32,201.83 696.00,110.99" fill="none" stroke="#4253da" stroke-width="2.5"/>
+<circle cx="96.0" cy="240.85695369897525" r="3.5" fill="#4253da"/>
+<circle cx="154.06451612903226" cy="236.64895715844506" r="3.5" fill="#4253da"/>
+<circle cx="386.3225806451613" cy="201.82838109630524" r="3.5" fill="#4253da"/>
+<circle cx="696.0" cy="110.9853217460689" r="3.5" fill="#4253da"/>
+<circle cx="271" cy="59" r="5" fill="#098573"/>
+<text x="282" y="64" >cached_ms</text>
+<polyline points="96.00,244.97 154.06,244.42 386.32,243.29 696.00,241.67" fill="none" stroke="#098573" stroke-width="2.5"/>
+<circle cx="96.0" cy="244.96765945449397" r="3.5" fill="#098573"/>
+<circle cx="154.06451612903226" cy="244.41725214628235" r="3.5" fill="#098573"/>
+<circle cx="386.3225806451613" cy="243.28650190370172" r="3.5" fill="#098573"/>
+<circle cx="696.0" cy="241.67269951176354" r="3.5" fill="#098573"/>
+<circle cx="446" cy="59" r="5" fill="#c25b21"/>
+<text x="457" y="64" >full_ms</text>
+<polyline points="96.00,239.86 154.06,235.02 386.32,198.49 696.00,101.81" fill="none" stroke="#c25b21" stroke-width="2.5"/>
+<circle cx="96.0" cy="239.85887270868295" r="3.5" fill="#c25b21"/>
+<circle cx="154.06451612903226" cy="235.01950659828827" r="3.5" fill="#c25b21"/>
+<circle cx="386.3225806451613" cy="198.49191949003847" r="3.5" fill="#c25b21"/>
+<circle cx="696.0" cy="101.81481481481484" r="3.5" fill="#c25b21"/>
+</g></svg>

@@ -16,14 +16,24 @@ The [Qwen integration report](docs/agent-results.md) walks through a two-tool ca
 
 ![Personal Agent with a local Qwen model, project selector and memory controls](docs/images/chat.png)
 
-## Start a lab
+## Learn one module at a time
 
-Use Python 3.9 or newer from the checkout root. The default labs use fictional data and the standard library. No API key, calendar or model download is required.
+The [21-lesson course](docs/course.md) includes runnable references, prediction questions, checks and private practice copies. Fourteen lessons use only the Python standard library. Seven use small PyTorch models on CPU. Live Qwen exercises are optional.
+
+```sh
+python3 -m labs
+python3 -m labs 3 --quiz
+python3 -m labs 3 --init
+python3 -m labs 3 --work
+```
 
 | Lesson | Run | What you practice |
 | --- | --- | --- |
 | [1 · Evaluate a meeting brief](docs/first-lab.md) | `python3 -B -m labs.lab1` | Predict a schedule, write a deterministic tool and grade outcomes. |
 | [2 · How a model calls Python](docs/second-lab.md) | `python3 -B -m labs.lab2` | Follow a proposal through validation, execution and a second model turn. |
+| [3–9 · Agent algorithms](docs/agent-labs.md) | `python3 -m labs 8` | Verify candidates, retrieve eligible facts and compare five clarification policies. |
+| [10–17 · Language models](docs/model-labs.md) | `python3 -m labs 11 --plots` | Train a decoder, inspect its cache, learn a tool selector and measure serving trade-offs. |
+| [18–21 · Systems and capstone](docs/systems-labs.md) | `python3 -m labs 21` | Compare workers, read a table, recover from a crash and reproduce a project report. |
 
 Start directly with Lab 2 to explore the agent loop. Compare a rejected call with a corrected one, or make the decisions yourself.
 
@@ -33,7 +43,7 @@ python3 -B -m labs.lab2 repair --json
 python3 -B -m labs.lab2 --play
 ```
 
-The [optional GPU exercise](docs/second-lab.md#a-small-reproducible-observation) shows what happened when a cached Qwen model replaced the scripted decisions. It includes an unnecessary tool call and a plausible answer without supporting evidence.
+Read the [original tool experiment](docs/second-lab.md#a-small-reproducible-observation) and the [live model labs](docs/model-results.md) to see where extra samples, revision and adaptation helped or hurt.
 
 ## Keep your work out of Git
 
@@ -68,4 +78,4 @@ Use the [acceptance scenarios](tests/session-scenarios.md) to check behavior on 
 
 Follow the [16-week plan](ROADMAP.md#a-16-week-first-pass) to build the agent and study the underlying models together. The [study guide](docs/study-guide.md) connects each concept to an experiment and an interview question.
 
-Run the offline project tests with `python3 -B -m unittest discover -s tests -v` on macOS or Linux. The learner's [coding exercise](labs/lab1/exercise.py) has a separate checker.
+Run `python3 -B -m unittest discover -s tests -v` for the offline tests, `python3 -m labs --all` for the standard-library lessons or `python3 -m labs --all --with-torch --plots` for all 21. The learner's [coding exercise](labs/lab1/exercise.py) has a separate checker.

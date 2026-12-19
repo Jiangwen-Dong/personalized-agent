@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 350" role="img">
+<title>KV storage in bytes</title>
+<rect width="750" height="350" rx="15" fill="white"/>
+<g font-family="sans-serif" font-size="13" fill="#41485c">
+<text x="32" y="35" font-size="19" font-weight="bold">KV storage in bytes</text>
+<path d="M96 287.0h600" stroke="#e5e8ef"/>
+<text x="84" y="291.0" text-anchor="end">0</text>
+<path d="M96 237.0h600" stroke="#e5e8ef"/>
+<text x="84" y="241.0" text-anchor="end">3.54e+04</text>
+<path d="M96 187.0h600" stroke="#e5e8ef"/>
+<text x="84" y="191.0" text-anchor="end">7.08e+04</text>
+<path d="M96 137.0h600" stroke="#e5e8ef"/>
+<text x="84" y="141.0" text-anchor="end">1.06e+05</text>
+<path d="M96 87.0h600" stroke="#e5e8ef"/>
+<text x="84" y="91.0" text-anchor="end">1.42e+05</text>
+<text x="96.0" y="307" text-anchor="middle">8</text>
+<text x="154.06451612903226" y="307" text-anchor="middle">32</text>
+<text x="386.3225806451613" y="307" text-anchor="middle">128</text>
+<text x="696.0" y="307" text-anchor="middle">256</text>
+<text x="396.0" y="336" text-anchor="middle">tokens</text>
+<circle cx="96" cy="59" r="5" fill="#4253da"/>
+<text x="107" y="64" >actual</text>
+<polyline points="96.00,284.11 154.06,275.43 386.32,240.70 696.00,194.41" fill="none" stroke="#4253da" stroke-width="2.5"/>
+<circle cx="96.0" cy="284.10648148148147" r="3.5" fill="#4253da"/>
+<circle cx="154.06451612903226" cy="275.4259259259259" r="3.5" fill="#4253da"/>
+<circle cx="386.3225806451613" cy="240.7037037037037" r="3.5" fill="#4253da"/>
+<circle cx="696.0" cy="194.40740740740742" r="3.5" fill="#4253da"/>
+<circle cx="271" cy="59" r="5" fill="#098573"/>
+<text x="282" y="64" >estimate</text>
+<polyline points="96.00,284.11 154.06,275.43 386.32,240.70 696.00,194.41" fill="none" stroke="#098573" stroke-width="2.5"/>
+<circle cx="96.0" cy="284.10648148148147" r="3.5" fill="#098573"/>
+<circle cx="154.06451612903226" cy="275.4259259259259" r="3.5" fill="#098573"/>
+<circle cx="386.3225806451613" cy="240.7037037037037" r="3.5" fill="#098573"/>
+<circle cx="696.0" cy="194.40740740740742" r="3.5" fill="#098573"/>
+<circle cx="446" cy="59" r="5" fill="#c25b21"/>
+<text x="457" y="64" >four_heads</text>
+<polyline points="96.00,281.21 154.06,263.85 386.32,194.41 696.00,101.81" fill="none" stroke="#c25b21" stroke-width="2.5"/>
+<circle cx="96.0" cy="281.212962962963" r="3.5" fill="#c25b21"/>
+<circle cx="154.06451612903226" cy="263.85185185185185" r="3.5" fill="#c25b21"/>
+<circle cx="386.3225806451613" cy="194.40740740740742" r="3.5" fill="#c25b21"/>
+<circle cx="696.0" cy="101.81481481481484" r="3.5" fill="#c25b21"/>
+</g></svg>
