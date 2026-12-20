@@ -8,6 +8,8 @@ import threading
 import time
 from uuid import uuid4
 
+from .tools import checklist, documents
+
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS chats (
@@ -115,6 +117,22 @@ class Store:
             raise Conflict("This chat changed. Reload before trying again.")
         return dict(row)
 
+    def check_version(self, identity, version):
+        with self.lock:
+            self._chat(identity, number(version))
+
+    def inspect(self, identity, version, source):
+        """Resolve a citation against current grants. Never read a historical copy."""
+        source = clean(source, 64)
+        context = self.snapshot(identity, version=number(version), for_model=True)
+        for note in context["notes"]:
+            if source == f"N{note['id']}":
+                return {"id": source, "text": note["name"] + "\n" + note["body"]}
+        for document in documents(context):
+            if document["id"] == source:
+                return document
+        raise ValueError("This source is no longer available in the current chat.")
+
     def snapshot(self, identity, *, for_model=False, version=None):
         """Display keeps history. Inference sees only recent turns since the last scope change."""
         with self.transaction() as db:
@@ -208,6 +226,10 @@ class Store:
                     db.execute("UPDATE turns SET draft=NULL WHERE chat=? AND draft=?",
                                (identity, json.dumps({"key": fields.get("key"), "value": fields.get("value")})))
                 return
+            elif action == "edit_plan":
+                plan = checklist(fields, json.loads(chat["plan"]) if chat["plan"] else None)
+                db.execute("UPDATE chats SET plan=? WHERE id=?", (json.dumps(plan), identity))
+                reset = True
             elif action in ("check", "clear_plan"):
                 if not chat["plan"]:
                     raise ValueError("No current plan.")
@@ -233,7 +255,7 @@ class Store:
                 self._one(edit)
             else:
                 raise ValueError("Unknown action.")
-            if reset:
+            if action in ("access", "detach"):
                 db.execute("UPDATE turns SET draft=NULL WHERE chat=?", (identity,))
             db.execute("UPDATE chats SET version=version+1, epoch=epoch+?, updated=? WHERE id=?",
                        (int(reset), now(), identity))

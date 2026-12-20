@@ -16,13 +16,22 @@ The offline guide recognizes the formats below. **Quick guide** fills the compos
 
 1. Select **Personal** or **General** before the first message. Enter a project and purpose. Both allow free text. A new chat starts with project memory disabled.
 2. Try `Calculate (18/24)*100` or `Slot 45 09:00-12:00 busy 09:30-10:00`. Expand the line above the reply to inspect the result. Use `busy none` for a completely free window.
-3. Try `Plan a project proposal`. Tick a step, then send `Next step`. The checklist belongs to this chat. Clear it before replacing it.
+3. Try `Plan a project proposal`. Tick a step, then send `Next step`. **Edit plan** lets you revise or reorder the checklist. Identical steps keep their checkmarks. You can also create a checklist from **Context → New plan** without a model.
 4. Enable **Context → Project memory**. Send `Remember codename = Juniper`. Review the draft, edit it if needed, then choose **Save memory**. Creating a draft alone gives future chats no access.
-5. Start a new chat in the same project. Compare `Search codename` with memory disabled and enabled. Edit the fact in Context, repeat the lookup, then forget it. You can also paste or attach a short UTF-8 text or Markdown note and search by keyword.
+5. Start a new chat in the same project. Compare `Search codename` with memory disabled and enabled. Select the source ID under the answer to inspect the evidence. Edit the fact in Context, repeat the lookup, then forget it. Old IDs cannot retrieve overwritten or removed values. You can also paste or attach a short UTF-8 text or Markdown note and search by keyword.
 
 ## Live Qwen
 
 The adapter uses an existing local cache of [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`. A tested combination is Python 3.12, PyTorch 2.8 with CUDA, Transformers 4.57.6 and a BF16-capable GPU. Use a compatible PyTorch installation and a model cache prepared on the inference machine. Loading is offline and uses safetensors. The runtime does not install packages or download weights.
+
+**First-time preparation.** Skip this step if the inference environment already has the packages and weights. In an isolated environment with a compatible CUDA build of PyTorch, the following commands install Transformers and explicitly [download the pinned snapshot](https://huggingface.co/docs/huggingface_hub/en/guides/download) into your user cache. This step needs network access and several GB of disk space.
+
+```sh
+python3 -m pip install 'transformers==4.57.6'
+python3 -c 'from huggingface_hub import snapshot_download; from personal_agent.models import MODEL, REVISION; snapshot_download(MODEL, revision=REVISION, allow_patterns=["*.json", "*.txt", "*.safetensors"])'
+```
+
+**Start inference.** Use an already allocated idle GPU on a shared host. Never start a competing job on someone else's allocation.
 
 ```sh
 # On an authorized machine, select a single available device first.
@@ -56,7 +65,8 @@ The policy is hybrid. The host hides scheduling when the request contains no clo
 - **One operator.** Use a trusted machine and private directory. The application is a local development server with a bearer link, loopback binding, host and origin checks. Anyone with the link and local access can administer all projects. Project names select a retrieval scope within one profile. They provide no isolation between people.
 - **No device browser.** The server receives text you explicitly attach after preview. Up to eight notes of 16,000 characters each per chat. No model tool opens a path, runs a shell or accesses a remote calendar. Tool outputs can still contain misleading text.
 - **Scoped lookup.** Only this chat's notes and enabled project memories are searchable. BM25 ranks chunks after filtering. IDs such as `M4.v2` or `N3@440` identify memory revisions or note character offsets. The app keeps the current memory value with a revision number. A correction replaces the old value.
-- **Revocation.** Removing a note, disabling access, editing or forgetting a memory invalidates affected model history and hides possibly derived plans from subsequent inference. Current turns may already have seen the old data. A version mismatch prevents them from committing. Prior messages and checklists remain visible to you. Delete those chats separately to remove copies. Deleting a chat preserves separately approved project memories. No guarantee of erasing backups or operating-system copies.
+- **Revocation.** Removing a note, disabling access, editing or forgetting a memory invalidates affected model history and hides possibly derived plans from subsequent inference. Current turns may already have seen the old data. The host checks for version changes between decisions and again before committing. Prior messages and checklists remain visible to you. Delete those chats separately to remove copies. Deleting a chat preserves separately approved project memories. No guarantee of erasing backups or operating-system copies.
+- **Plan edits.** Changing a checklist starts a fresh model context to avoid replaying stale progress. Your visible history stays intact. An edit to a hidden checklist keeps it private.
 - **Limits.** The database is plaintext. The model can make unsupported claims, miss facts and misunderstand times. Tool checks constrain actions. Free-form prose needs human review. The server serializes generations, streams status events and supports cooperative cancellation between tokens. The time budget is checked around model calls. It cannot forcibly interrupt a hung driver. There is no background worker or hosted API.
 
 ## Measure and reproduce
@@ -70,6 +80,7 @@ python3 -m checks.browser
 # Optional. Requires the cached model environment above.
 python3 -m checks.live
 python3 -m checks.transfer
+python3 -m checks.transfer --audit
 python3 -m checks.browser --qwen
 ```
 

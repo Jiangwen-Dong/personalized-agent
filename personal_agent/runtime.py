@@ -10,7 +10,7 @@ from typing import Optional
 from .models import Cancelled, ModelError, parse
 from .schedule import ASK, TIME, explicit_schedule
 from .store import clean, number
-from .tools import DEFINITIONS, Toolbox, schema, terms
+from .tools import DEFINITIONS, Toolbox, schema, terms, valid_arguments
 
 
 @dataclass
@@ -71,7 +71,7 @@ def evidence(observation):
 
 
 def run(model, context, prompt, *, max_calls=4, timeout=90, emit=lambda event: None,
-        cancel=None, clock=time.monotonic):
+        cancel=None, clock=time.monotonic, check_access=lambda: None):
     if type(max_calls) is not int or not 0 <= max_calls <= 8 or timeout <= 0:
         raise ValueError("Invalid turn budget.")
     cancel = cancel or threading.Event()
@@ -86,6 +86,7 @@ def run(model, context, prompt, *, max_calls=4, timeout=90, emit=lambda event: N
     def check():
         if cancel.is_set():
             raise Cancelled()
+        check_access()
         if clock() - started >= timeout:
             raise ModelError("Turn time limit reached. Try a shorter request.")
 
@@ -107,6 +108,7 @@ def run(model, context, prompt, *, max_calls=4, timeout=90, emit=lambda event: N
         if "find_slot" in names and not TIME.search(prompt):
             names.remove("find_slot")
         emit({"type": "model", "step": step + 1})
+        check()
         before = clock()
         reply = model.generate(dialogs.copy(), [schema(name) for name in names], cancel)
         check()
@@ -142,7 +144,7 @@ def run(model, context, prompt, *, max_calls=4, timeout=90, emit=lambda event: N
             if not schedule:
                 record({"name": name, "status": "missing_input", "ms": 0})
                 return finish("clarify", ASK)
-            if args.keys() != DEFINITIONS[name][1].keys():
+            if not valid_arguments(name, args):
                 record({"name": name, "status": "invalid_arguments", "ms": 0})
                 return finish("clarify", ASK)
             bound = schedule != args
@@ -152,7 +154,7 @@ def run(model, context, prompt, *, max_calls=4, timeout=90, emit=lambda event: N
         else:
             observation = box.dispatch(name, args)
             if observation["status"] not in ("invalid_arguments", "denied"):
-                # Avoid recreating state or recomputing a single completed schedule.
+                # Avoid recreating state within a turn.
                 if name in ("create_plan", "read_plan", "propose_memory"):
                     used.add(name)
         seen.add(fingerprint)
@@ -194,6 +196,6 @@ def respond(store, model, identity, version, prompt, **options):
     """Optimistic commit. A concurrent edit invalidates both the answer and its effects."""
     prompt = clean(prompt, 4000, True)
     context = store.snapshot(identity, version=number(version), for_model=True)
-    result = run(model, context, prompt, **options)
+    result = run(model, context, prompt, check_access=lambda: store.check_version(identity, version), **options)
     store.finish(context, prompt, result)
     return result

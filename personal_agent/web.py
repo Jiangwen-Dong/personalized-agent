@@ -32,6 +32,8 @@ class Server(ThreadingHTTPServer):
                     "persistent": self.store.persistent}
         if path == "/api/open":
             return self.store.snapshot(data["id"])
+        if path == "/api/source":
+            return self.store.inspect(data["id"], data["version"], data["source"])
         if path == "/api/create":
             return {"id": self.store.create(data["project"], data["purpose"], data["memory"])}
         if path == "/api/change":

@@ -130,6 +130,10 @@ dialog textarea { min-height: 105px; resize: vertical }
 #settings section { padding: 17px 0; border-top: 1px solid var(--border) }
 .record { padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 14px }
 .record p { margin-bottom: 2px }
+.sourceText { padding: 14px; background: var(--wash); white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 12px }
+.citations { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap }
+.citations button { color: #3f4fb2; font-size: 12px; padding: 5px 9px; gap: 6px; background: #f1f3ff; border-radius: 12px }
+.citations svg { width: 14px; height: 14px }
 .record .row > :last-child { margin-left: 0 }
 .record .row .icon:first-of-type { margin-left: auto }
 .primary { background: var(--blue); color: white; padding: 9px 15px }

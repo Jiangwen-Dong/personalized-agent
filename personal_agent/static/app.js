@@ -266,6 +266,23 @@ function noteEditor(name = "", body = "") {
     form(() => change("attach", {name: title.input.value, body: text.input.value}),
       title.label, text.label, submit("Attach to chat")));
 }
+async function inspectSource(source) {
+  const record = await post("source", {...idAndVersion(), source});
+  modal("Source " + record.id, elem("p", "From your current approved context."),
+    elem("div", record.text, "sourceText"));
+}
+function planEditor() {
+  canChange();
+  const plan = state.plan;
+  const title = field("Title", plan?.title || "", 100);
+  const steps = field("Steps, one per line", plan?.steps.join("\n") || "", 1500, true);
+  steps.input.rows = 7;
+  modal(plan ? "Edit plan" : "New plan",
+    elem("p", "Use 2–8 steps. Unchanged steps keep their checkmarks, even if you reorder them."),
+    form(() => change("edit_plan", {title: title.input.value,
+      steps: steps.input.value.split("\n").map(line => line.trim()).filter(Boolean)}),
+    title.label, steps.label, submit("Save plan")));
+}
 function confirmChange(title, message, label, actionName, data) {
   modal(title, elem("p", message), row(btn("Cancel", closeModal, "secondary"),
     btn(label, () => change(actionName, data), "danger secondary")));
@@ -281,6 +298,7 @@ function showContext() {
       $("drawer").close();
       state.id ? newChat() : scopeEditor();
     }, "secondary"));
+  scope.append(btn(state.plan ? "Edit plan" : "New plan", planEditor, "", "list"));
   const toggle = btn("", () => state.memory ?
     confirmChange("Disable memory?", revoke, "Disable", "access", {memory: false}) :
     change("access", {memory: true}), "switch");
@@ -305,7 +323,8 @@ function showContext() {
     btn("Paste text", () => noteEditor(), "secondary", "plus"), btn("Choose file", () => $("file").click(), "", "clip"));
   for (const n of state.notes) {
     const card = elem("div", null, "record");
-    card.append(row(elem("strong", n.name), action("Detach note", "trash", () =>
+    card.append(row(elem("strong", n.name), action("Read note", "book", () => inspectSource("N" + n.id)),
+      action("Detach note", "trash", () =>
       confirmChange("Remove “" + n.name + "”?", revoke, "Remove", "detach", {id: n.id}))),
       elem("p", "N" + n.id + " · " + n.size + " characters"));
     notes.append(card);
@@ -345,7 +364,8 @@ function checklist() {
     label.append(cb, elem("span", step));
     box.append(label);
   });
-  box.append(btn("Clear plan", () => confirmChange("Clear plan?", "This removes the active checklist. Prior messages remain in this chat.", "Clear", "clear_plan", {}), "danger"));
+  box.append(btn("Edit plan", planEditor, "secondary", "compose"),
+    btn("Clear plan", () => confirmChange("Clear plan?", "This removes the active checklist. Prior messages remain in this chat.", "Clear", "clear_plan", {}), "danger"));
   target.append(box);
 }
 
@@ -378,7 +398,8 @@ function trace(turn) {
       event.ms + " ms"].filter(Boolean).join(" · ")));
   }
   const tokens = r.input_tokens == null ? "" : " · " + r.input_tokens + " in / " + r.output_tokens + " out";
-  details.append(elem("div", turn.model + " · " + r.decisions + " decisions" + tokens + " · " + r.stop));
+  const decisions = r.decisions + (r.decisions === 1 ? " decision" : " decisions");
+  details.append(elem("div", turn.model + " · " + decisions + tokens + " · " + r.stop));
   return details;
 }
 function assistant() {
@@ -393,6 +414,13 @@ function displayTurn(turn) {
   $("conversation").append(elem("div", turn.prompt, "user"));
   const target = assistant();
   target.append(trace(turn), rich(turn.answer));
+  const sources = new Set(turn.report.events.filter(e => e.name === "search" && e.evidence)
+    .flatMap(e => e.evidence.split(", ")));
+  if (sources.size) {
+    const citations = elem("div", null, "citations");
+    sources.forEach(id => citations.append(btn(id, () => inspectSource(id), "", "book")));
+    target.append(citations);
+  }
   if (turn.draft) {
     const card = elem("div", null, "suggestion");
     card.append(elem("strong", turn.draft.key), elem("p", turn.draft.value),

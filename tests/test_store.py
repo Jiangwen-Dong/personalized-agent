@@ -70,6 +70,38 @@ class MemoryTest(unittest.TestCase):
         self.assertNotIn("read_plan", Toolbox(current).allowed())
         self.assertTrue(self.s.snapshot(self.a)["plan"]["hidden"])
 
+    def test_citation_inspection_requires_both_current_scope_and_revision(self):
+        self.change(self.a, "save", key="color", value="blue")
+        old = self.model(self.a)
+        item = old["memories"][0]
+        citation = f"M{item['id']}.v1"
+        self.assertIn("blue", self.s.inspect(self.a, old["version"], citation)["text"])
+        self.change(self.b, "save", id=item["id"], revision=1, key="color", value="red")
+        with self.assertRaises(Conflict):
+            self.s.inspect(self.a, old["version"], citation)
+        with self.assertRaises(ValueError):
+            self.s.inspect(self.a, self.model(self.a)["version"], citation)
+        self.change(self.a, "attach", name="doc", body="a" * 500 + "suffix")
+        ctx = self.model(self.a)
+        note = f"N{ctx['notes'][0]['id']}"
+        self.assertIn("suffix", self.s.inspect(self.a, ctx["version"], note + "@440")["text"])
+        self.assertNotIn("suffix", self.s.inspect(self.a, ctx["version"], note + "@0")["text"])
+        for who in (self.b, self.off, self.c):
+            with self.assertRaises(ValueError):
+                self.s.inspect(who, self.model(who)["version"], note)
+
+    def test_plan_edit_preserves_only_unchanged_checked_steps_and_hidden_state(self):
+        self.change(self.a, "edit_plan", title="Talk", steps=["Prepare", "Present"])
+        self.change(self.a, "check", index=0, done=True)
+        self.change(self.a, "edit_plan", title="Talk", steps=["Review", "Prepare", "Deliver"])
+        self.assertEqual(self.model(self.a)["plan"]["done"], [False, True, False])
+        with self.assertRaises(ValueError):
+            self.change(self.a, "edit_plan", title="Talk", steps=["Write", "write "])
+        self.change(self.a, "access", memory=False)
+        self.change(self.a, "edit_plan", title="Talk", steps=["Write", "Deliver"])
+        self.assertEqual(self.model(self.a)["plan"], {"hidden": True})
+        self.assertEqual(self.s.snapshot(self.a)["plan"]["done"], [False, False])
+
     def test_revocation_invalidates_drafts_and_upcoming_actions(self):
         self.change(self.a, "save", key="color", value="blue")
         self.ask(self.a, "Search color")

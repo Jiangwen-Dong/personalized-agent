@@ -146,6 +146,27 @@ def schema(name):
     }}
 
 
+def valid_arguments(name, args):
+    fields = DEFINITIONS[name][1]
+    return (type(args) is dict and args.keys() == fields.keys()
+            and all(validate(args[key], rule) for key, rule in fields.items()))
+
+
+def checklist(args, previous=None):
+    """A human edit may reorder finished steps. New or changed tasks start unchecked."""
+    if not valid_arguments("create_plan", args):
+        raise ValueError("Use a short title and 2–8 steps of up to 180 characters each.")
+    steps = [s.strip() for s in args["steps"]]
+    if len({s.casefold() for s in steps}) != len(steps):
+        raise ValueError("Give each step a distinct name.")
+    previous = previous or {}
+    done = {s for s, checked in zip(previous.get("steps", []), previous.get("done", [])) if checked}
+    plan = {"title": args["title"].strip(), "steps": steps, "done": [s in done for s in steps]}
+    if previous.get("hidden"):
+        plan["hidden"] = True
+    return plan
+
+
 class Toolbox:
     """One turn. Mutations are staged until the host successfully finishes the turn."""
 
@@ -171,8 +192,7 @@ class Toolbox:
         if name not in self.allowed():
             return {"status": "denied"}
         fields = DEFINITIONS[name][1]
-        if (type(args) is not dict or args.keys() != fields.keys()
-                or not all(validate(args[key], rule) for key, rule in fields.items())):
+        if not valid_arguments(name, args):
             return {"status": "invalid_arguments", "expected": fields}
         try:
             if name == "calculate":
@@ -188,9 +208,7 @@ class Toolbox:
                 return {"status": "ok", "title": plan["title"], "remaining": todo,
                         "completed": sum(plan["done"]), "total": len(plan["steps"])}
             if name == "create_plan":
-                if len({s.casefold().strip() for s in args["steps"]}) != len(args["steps"]):
-                    return {"status": "invalid_arguments", "hint": "Give distinct steps."}
-                self.plan = {**args, "done": [False] * len(args["steps"])}
+                self.plan = checklist(args)
                 return {"status": "ok", "checklist": args["steps"]}
             if name == "propose_memory":
                 self.draft = args

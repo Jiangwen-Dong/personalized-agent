@@ -20,10 +20,9 @@ def anchors(path):
 
 class DocsTest(unittest.TestCase):
     def test_local_links(self):
-        paths = list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md"))
+        paths = [ROOT / name for name in ("README.md", "ROADMAP.md", "SETUP.md")]
+        paths.extend((ROOT / "docs").glob("*.md"))
         for path in paths:
-            if path.name in ("AGENTS.md", "PROJECT.md"):
-                continue
             for link in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", path.read_text(encoding="utf-8")):
                 parsed = urlsplit(link)
                 if parsed.scheme or parsed.netloc:

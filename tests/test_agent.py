@@ -154,7 +154,7 @@ class AgentTest(unittest.TestCase):
                     emit=lambda e: stop.set() if e["type"] == "tool" else None)
         with self.assertRaises(ModelError):
             respond(self.store, Guide(), self.id, 1, "Plan my day", timeout=2,
-                    clock=Mock(side_effect=[0, 0, 0, 5]))
+                    clock=Mock(side_effect=[0, 0, 0, 0, 5]))
         self.assertEqual(self.store.snapshot(self.id), self.snapshot)
 
     def test_in_flight_scope_change_prevents_commit(self):
@@ -166,6 +166,19 @@ class AgentTest(unittest.TestCase):
             respond(self.store, Guide(), self.id, 1, "Plan my day", emit=revoke)
         self.assertIsNone(self.store.snapshot(self.id)["plan"])
         self.assertEqual(self.store.snapshot(self.id)["turns"], [])
+
+    def test_revocation_before_next_model_decision_stops_observation_delivery(self):
+        self.store.change(self.id, 1, "attach", {"name": "Reference", "body": "pilot result"})
+        model = script(proposal("search", query="pilot"), Generation("stale"))
+
+        def revoke(event):
+            if event["type"] == "tool":
+                self.store.change(self.id, 2, "detach", {"id": 1})
+
+        with self.assertRaises(Conflict):
+            respond(self.store, model, self.id, 2, "get pilot result", emit=revoke)
+        self.assertEqual(model.generate.call_count, 1)
+        self.assertFalse(self.store.snapshot(self.id)["turns"])
 
     def test_history_keeps_complete_pairs_and_current_goal(self):
         self.snapshot["turns"] = [dict(prompt="x" * 3200, answer="unpaired"), dict(prompt="q", answer="a")]

@@ -18,7 +18,7 @@ The original model tried to calculate before it had received search results. It 
 
 Other changes came from the transfer prompts. The host binds schedules to stated intervals, offers a lookup hint for matching record labels and adds a calculation hint for numeric lookup requests. A model that selected the correct tool with an incorrect schedule could therefore receive a correct answer from the host. Look for `bound` on the event. Memory drafts, schedule results and checklist progress use host-rendered state. These are system-level scores.
 
-Across the 15 integration cases the final run used 13,884 input and 639 generated tokens, counting repeated context. Median turn time was 699 ms, excluding model load. The first run used 21,134 input and 884 generated tokens. Multiple changes occurred between runs, so the difference cannot be assigned to a single change. No monetary cost was measured.
+Across the 15 integration cases the frozen run used 13,884 input and 639 generated tokens, counting repeated context. Median turn time was 699 ms, excluding model load. A repeat after adding version checks between model decisions reproduced all three suite scores and token totals with a 709 ms median. The first development run used 21,134 input and 884 generated tokens. Multiple changes occurred between runs, so the difference cannot be assigned to a single change. No monetary cost was measured.
 
 ## Inspect the misses
 
